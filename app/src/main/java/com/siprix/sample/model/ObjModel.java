@@ -62,6 +62,7 @@ public class ObjModel  {
         ini.setTlsVerifyServer(false);
         ini.setUseExternalRinger(true);
         ini.setUseProximity(true);
+        //ini.setExtApmModule("AudioLibrary");
 
         //Initialize
         int err = core_.initialize(ini);
@@ -286,12 +287,10 @@ public class ObjModel  {
 
         @Override
         public void onCallVideoUpgraded(int callId, boolean withVideo) {
-
         }
 
         @Override
         public void onCallVideoUpgradeRequested(int callId) {
-
         }
 
         @Override
@@ -300,6 +299,10 @@ public class ObjModel  {
             parent_.log(String.format(Locale.getDefault(),
                     "onCallTransferred onCallHeld:%d holdState:%d",
                     callId, holdState.getValue()));
+        }
+
+        @Override
+        public void onCallUpdated(int i) {
         }
 
         public void onCallSwitched(int callId) {
@@ -332,7 +335,9 @@ public class ObjModel  {
         public void onVuMeterLevel(int micLevel, int spkLevel) {
         }
 
-
+        @Override
+        public void onLogUploadState(boolean b, String s) {
+        }
 
     }//SiprixModelListener
 
